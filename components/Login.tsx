@@ -5,6 +5,34 @@ interface LoginProps {
   onLogin: (rut: string, pass: string) => void;
 }
 
+// Logo Codelco como SVG inline — no depende de URLs externas
+const CodelcoLogo: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 300 100"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-label="Codelco"
+  >
+    {/* Símbolo C estilizado */}
+    <path
+      d="M55 10 C25 10 5 32 5 55 C5 78 25 95 55 95 C70 95 82 89 90 80 L75 68 C70 74 63 78 55 78 C36 78 22 68 22 55 C22 42 36 27 55 27 C63 27 70 31 75 37 L90 25 C82 16 70 10 55 10Z"
+      fill="#A35D38"
+    />
+    {/* Texto CODELCO */}
+    <text
+      x="108"
+      y="68"
+      fontFamily="Arial Black, Arial, sans-serif"
+      fontWeight="900"
+      fontSize="38"
+      fill="#1e293b"
+      letterSpacing="1"
+    >
+      CODELCO
+    </text>
+  </svg>
+);
+
 const Login: React.FC<LoginProps> = ({ onLogin }) => {
   const [rut, setRut] = useState('');
   const [password, setPassword] = useState('');
@@ -32,13 +60,9 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
       <div className="max-w-md w-full animate-fadeIn z-10">
         <div className="flex flex-col items-center mb-10">
-          {/* Logo Corporativo Codelco */}
-          <div className="w-48 mb-8">
-            <img 
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Logo_Codelco.svg/1200px-Logo_Codelco.svg.png" 
-              alt="Codelco Logo Oficial" 
-              className="w-full h-auto drop-shadow-2xl"
-            />
+          {/* Logo Corporativo Codelco — SVG inline, siempre disponible */}
+          <div className="w-56 mb-8">
+            <CodelcoLogo className="w-full h-auto drop-shadow-xl" />
           </div>
           
           <div className="text-center">
@@ -97,8 +121,8 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
         <div className="mt-12 text-center">
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-4">Corporación Nacional del Cobre de Chile</p>
-          <div className="flex justify-center gap-4 opacity-20 grayscale">
-             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Logo_Codelco.svg/1200px-Logo_Codelco.svg.png" className="h-4" alt="" />
+          <div className="flex justify-center opacity-20">
+            <CodelcoLogo className="h-5 w-auto" />
           </div>
         </div>
       </div>

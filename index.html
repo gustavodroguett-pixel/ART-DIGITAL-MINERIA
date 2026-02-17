@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    
+    <!-- iOS Safari específico -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ART Digital">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <title>Codelco ART Digital</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+      
+      * {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+      }
+      
+      html {
+        height: 100%;
+        overflow: hidden;
+      }
+      
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        position: fixed;
+        width: 100%;
+      }
+      
+      #root {
+        height: 100%;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      /* Color Cobre Oficial Codelco */
+      .codelco-orange { color: #A35D38; }
+      .bg-codelco-orange { background-color: #A35D38; }
+      .border-codelco-orange { border-color: #A35D38; }
+      .industrial-blue { color: #1e293b; }
+      .bg-industrial-blue { background-color: #1e293b; }
+      
+      /* Animaciones */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fadeIn { 
+        animation: fadeIn 0.4s ease-out forwards;
+        -webkit-animation: fadeIn 0.4s ease-out forwards;
+      }
+      
+      @keyframes slideIn {
+        from { transform: translateX(20px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      .animate-slideIn { 
+        animation: slideIn 0.3s ease-out forwards;
+        -webkit-animation: slideIn 0.3s ease-out forwards;
+      }
+
+      /* Scrollbar personalizado */
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { 
+        background: #A35D38; 
+        border-radius: 10px;
+        -webkit-border-radius: 10px;
+      }
+      
+      /* Fix para iOS Safari height issues */
+      .min-h-screen-mobile {
+        min-height: 100vh;
+        min-height: -webkit-fill-available;
+      }
+      
+      /* Smooth scrolling para iOS */
+      .overflow-scroll-mobile {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      /* Fix para inputs en iOS */
+      input, textarea, select {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        border-radius: 0;
+      }
+      
+      /* Prevenir zoom en inputs en iOS */
+      input[type="text"],
+      input[type="password"],
+      input[type="email"],
+      input[type="tel"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    </style>
+</head>
+<body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>

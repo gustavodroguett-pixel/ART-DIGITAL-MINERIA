@@ -1,30 +1,26 @@
-
 import React, { useState } from 'react';
 
 interface LoginProps {
   onLogin: (rut: string, pass: string) => void;
 }
 
-// Logo Codelco como SVG inline — no depende de URLs externas
 const CodelcoLogo: React.FC<{ className?: string }> = ({ className }) => (
   <svg
-    viewBox="0 0 300 100"
+    viewBox="0 0 500 100"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     aria-label="Codelco"
   >
-    {/* Símbolo C estilizado */}
     <path
-      d="M55 10 C25 10 5 32 5 55 C5 78 25 95 55 95 C70 95 82 89 90 80 L75 68 C70 74 63 78 55 78 C36 78 22 68 22 55 C22 42 36 27 55 27 C63 27 70 31 75 37 L90 25 C82 16 70 10 55 10Z"
+      d="M50 8 C22 8 2 28 2 52 C2 76 22 94 50 94 C66 94 80 87 89 76 L73 63 C67 70 59 75 50 75 C33 75 20 65 20 52 C20 39 33 27 50 27 C59 27 67 32 73 39 L89 26 C80 15 66 8 50 8Z"
       fill="#A35D38"
     />
-    {/* Texto CODELCO */}
     <text
-      x="108"
-      y="68"
-      fontFamily="Arial Black, Arial, sans-serif"
+      x="105"
+      y="70"
+      fontFamily="'Arial Black', 'Arial Bold', Arial, sans-serif"
       fontWeight="900"
-      fontSize="38"
+      fontSize="52"
       fill="#1e293b"
       letterSpacing="1"
     >
@@ -54,15 +50,13 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
   return (
     <div className="min-h-screen-mobile bg-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
-      {/* Fondo con degradado de cobre */}
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-codelco-orange opacity-10 rounded-full blur-3xl"></div>
       <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#2c3e50] opacity-5 rounded-full blur-3xl"></div>
 
       <div className="max-w-md w-full animate-fadeIn z-10">
         <div className="flex flex-col items-center mb-10">
-          {/* Logo Corporativo Codelco — SVG inline, siempre disponible */}
-          <div className="w-56 mb-8">
-            <CodelcoLogo className="w-full h-auto drop-shadow-xl" />
+          <div className="w-72 mb-8">
+            <CodelcoLogo className="w-full h-auto" />
           </div>
           
           <div className="text-center">
@@ -122,7 +116,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
         <div className="mt-12 text-center">
           <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-4">Corporación Nacional del Cobre de Chile</p>
           <div className="flex justify-center opacity-20">
-            <CodelcoLogo className="h-5 w-auto" />
+            <CodelcoLogo className="h-6 w-auto" />
           </div>
         </div>
       </div>
